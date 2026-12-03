@@ -2,6 +2,8 @@
 
 Turn any image into a multi-color layered 3D relief (HueForge-style). Browser-based: auto color detection, frames, live 3D preview, and 3MF/STL export.
 
+**Try it online: https://murilllin.github.io/Laminate/**
+
 ![Laminate 3D preview](docs/screenshot-3d.png)
 
 ## What it does
@@ -23,19 +25,23 @@ Laminate converts a picture into a flat relief for FDM 3D printers. Each area's 
 
 ![Laminate interface](docs/screenshot.png)
 
+## Use it online
+
+Laminate runs in your browser, with nothing to install:
+
+**https://murilllin.github.io/Laminate/**
+
+It works on computers and phones. Your image stays on your device and is never uploaded.
+
 ## How to use
 
-1. Open `index.html` in a modern browser (Chrome, Edge or Firefox), or use the GitHub Pages link if it is enabled.
+1. Open the online link above, or download this repository and open `index.html` in a modern browser (Chrome, Edge or Firefox).
 2. Drop, choose or paste (Ctrl+V) an image. Laminate detects its colors automatically.
 3. Adjust size, layer height, base, max height, smoothing and frame.
 4. Swap the detected colors for filaments you actually own.
 5. Download the zip and open the 3MF in your slicer (Creality Print, OrcaSlicer, Bambu Studio, PrusaSlicer).
 
-An internet connection is needed the first time to load three.js and JSZip from a CDN.
-
-### Hosting it with GitHub Pages
-
-Go to **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save. The app will be available at `https://<user>.github.io/Laminate/`.
+An internet connection is needed to load three.js and JSZip from a CDN.
 
 ## Printing tips
 

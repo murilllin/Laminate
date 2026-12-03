@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laminate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Laminate</h1>
+    <p data-i="tagline"></p>
+    <div class="lang" role="group" aria-label="Idioma / Language"><button id="lang-es" aria-pressed="true">ES</button><button id="lang-en" aria-pressed="false">EN</button></div>
+  </header>
+
+  <div class="side">
+    <section class="card">
+      <h2 data-i="h_img"></h2>
+      <div class="drop" id="drop" tabindex="0" role="button" data-ia="drop_aria">
+        <strong data-i="drop1"></strong><br><span data-i="drop2"></span>
+      </div>
+      <input type="file" id="file" accept="image/*" hidden>
+      <p class="note" id="imginfo"></p>
+    </section>
+
+    <section class="card">
+      <h2 data-i="h_size"></h2>
+      <div class="row">
+        <div class="field"><label for="width" data-i="l_width"></label><input type="number" id="width" min="30" max="250" step="1" value="148"></div>
+        <div class="field"><label for="res" data-i="l_res"></label>
+          <select id="res"><option value="0.4" data-i="r_low"></option><option value="0.3" data-i="r_med"></option><option value="0.25" selected data-i="r_high"></option><option value="0.2" data-i="r_vhigh"></option></select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="layer" data-i="l_layer"></label>
+          <select id="layer"><option value="0.2" selected>0,20</option><option value="0.16">0,16</option><option value="0.12">0,12</option><option value="0.08">0,08</option></select></div>
+        <div class="field"><label for="base" data-i="l_base"></label><input type="number" id="base" min="0.2" max="3" step="0.2" value="0.6"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="top" data-i="l_top"></label><input type="number" id="top" min="1" max="10" step="0.2" value="3.4"></div>
+        <div class="field"><label for="smooth" data-i="l_smooth"></label>
+          <select id="smooth"><option value="0" data-i="s0"></option><option value="1" selected data-i="s1"></option><option value="2" data-i="s2"></option></select></div>
+      </div>
+      <div class="field"><label for="gamma"><span data-i="l_gamma"></span> <span id="gammav">1,15</span></label><input type="range" id="gamma" min="0.5" max="2" step="0.05" value="1.15"></div>
+      <label class="check"><input type="checkbox" id="invert"> <span data-i="l_invert"></span></label>
+    </section>
+
+    <section class="card">
+      <h2 data-i="h_frame"></h2>
+      <label class="check"><input type="checkbox" id="frameOn" checked> <span data-i="l_frameOn"></span></label>
+      <div class="row" id="frameOpts">
+        <div class="field"><label for="frameW" data-i="l_frameW"></label><input type="number" id="frameW" min="2" max="20" step="0.5" value="6"></div>
+        <div class="field"><label for="frameR" data-i="l_frameR"></label><input type="number" id="frameR" min="0" max="30" step="0.5" value="7"></div>
+      </div>
+      <p class="note" data-i="n_frame"></p>
+    </section>
+
+    <section class="card">
+      <h2><span data-i="h_fil" style="white-space:nowrap"></span>
+        <select id="preset" data-ia="preset_aria" style="width:auto;min-height:32px;font-family:var(--body)">
+          <option value="" data-i="p_"></option>
+          <option value="rojos" data-i="p_rojos"></option>
+          <option value="grises" data-i="p_grises"></option>
+          <option value="clasica" data-i="p_clasica"></option>
+          <option value="atardecer" data-i="p_atardecer"></option>
+          <option value="oceano" data-i="p_oceano"></option>
+        </select>
+      </h2>
+      <div class="detect"><button id="detect" class="primary" data-i="b_detect"></button><label for="ncol" class="sr" data-i="l_ncol"></label><select id="ncol" style="width:auto"><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option><option value="7">7</option><option value="8">8</option></select></div>
+      <p class="note" data-i="n_detect"></p>
+      <div class="filhead"><span></span><span data-i="c_name"></span><span data-i="c_start"></span><span data-i="c_op"></span><span></span></div>
+      <div id="fils" style="display:flex;flex-direction:column;gap:6px"></div>
+      <div class="btns">
+        <button id="addFil" data-i="b_add"></button>
+        <button id="autoH" data-i="b_auto"></button>
+        <button id="sortL" data-i="b_sort"></button>
+      </div>
+      <p class="msg" id="filmsg"></p>
+      <p class="note" data-i="n_fil"></p>
+    </section>
+  </div>
+
+  <div class="main">
+    <div class="stage" id="stage">
+      <div class="tabs">
+        <button id="t2d" aria-pressed="true" data-i="t_colors"></button>
+        <button id="t3d" aria-pressed="false">3D</button>
+      </div>
+      <div class="busy" id="busy" hidden data-i="busy"></div>
+      <canvas id="c2d"></canvas>
+      <canvas id="c3d" hidden></canvas>
+      <div class="badge" id="hint" hidden data-i="hint"></div>
+    </div>
+
+    <div class="under">
+      <section class="card">
+        <div class="slider-row"><span class="label" data-i="printed"></span><span class="zread" id="zread">–</span></div>
+        <input type="range" id="zslider" min="1" max="20" step="1" value="20" data-ia="slider_aria">
+        <ol class="plan" id="plan"></ol>
+      </section>
+      <section class="card">
+        <span class="label" data-i="result"></span>
+        <div class="stats">
+          <div class="stat"><div class="v" id="sSize">–</div><div class="k" data-i="k_size"></div></div>
+          <div class="stat"><div class="v" id="sGr">–</div><div class="k" data-i="k_pla"></div></div>
+          <div class="stat"><div class="v" id="sTri">–</div><div class="k" data-i="k_tri"></div></div>
+        </div>
+        <div class="field"><label for="name" data-i="l_name"></label><input type="text" id="name" value="mi_relieve" maxlength="60"></div>
+        <button class="primary" id="export" data-i="b_export"></button>
+        <p class="msg" id="expmsg"></p>
+        <p class="note" data-i="n_export"></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Libraries for the 3D preview and the zip files -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!-- App code, loaded in this order -->
+<script src="js/core.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/palette.js"></script>
+<script src="js/image.js"></script>
+<script src="js/preview.js"></script>
+<script src="js/mesh.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
